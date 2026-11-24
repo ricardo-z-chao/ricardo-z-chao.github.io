@@ -12,12 +12,11 @@ const references = [
     url: "https://book.douban.com/subject/5345682/"
   },
   {
-    text: "Maven doc",
-    url: "https://maven.apache.org/index.html",
+    text: "Apache Maven",
+    url: "https://maven.apache.org/",
   },
 ];
 </script>
-
 # 安装
 
 使用 [SDKMAN](https://sdkman.io) 这个工具来管理 Maven 的版本。
@@ -56,11 +55,11 @@ Maven 的核心是 `pom.xml` 文件，定义了项目的基本信息，用于描
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <!-- 指定当前POM的版本 -->
-    <modelVersion>4.0.0</modelVersion>
-    <groupId>org.codehaus.mojo</groupId>
-    <artifactId>my-project</artifactId>
-    <version>1.0</version>
+  <!-- 指定当前POM的版本 -->
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>my-project</artifactId>
+  <version>1.0</version>
 </project>
 ```
 
@@ -69,15 +68,14 @@ Maven 的核心是 `pom.xml` 文件，定义了项目的基本信息，用于描
 默认情况下，项目的主代码位于 `src/main/java` 目录中，而测试代码位于 `src/test/java` 中，`pom.xml` 文件放置在项目的根目录中：
 
 ```
-project
- ├── src
- |    ├── main
- |	  |    ├── java
- |    |	   └── resources
- |    └── test
- |	       ├── java
- |     	   └── resources
- └── pom.xml
+├── src
+│   ├── main
+│   │   ├── java
+│   │   └── resources
+|   └── test
+|	      ├── java
+|     	└── resources
+└── pom.xml
 ```
 
 Maven 提供了 Archetype 来快速搭建项目骨架，在命令行输入：
@@ -126,8 +124,8 @@ Maven 坐标（_coordinate_）为各种构件引入了秩序，任何一个构�
     <scope>...</scope>
     <optional>...</optional>
     <exclusions>
-        <exclusion>...</exclusion>
-        ...
+      <exclusion>...</exclusion>
+      ...
     </exclusions>
   </dependency>
   ...
@@ -189,16 +187,16 @@ Maven 在编译项目主代码时需要使用一套 classpath，在编译和执�
 
   ```xml{7-8}
   <dependencyManagement>
-      <dependencies>
-          <dependency>
-              <groupId>...</groupId>
-              <artifactId>...</artifactId>
-              <version>...</version>
-              <type>pom</type>
-              <scope>import</scope>
-          </dependency>
-          ...
-      </dependencies>
+    <dependencies>
+      <dependency>
+          <groupId>...</groupId>
+          <artifactId>...</artifactId>
+          <version>...</version>
+          <type>pom</type>
+          <scope>import</scope>
+      </dependency>
+      ...
+    </dependencies>
   </dependencyManagement>
   ```
 
@@ -262,10 +260,10 @@ flowchart LR
 
 ```xml{5}
 <dependency>
-    <groupId>...</groupId>
-    <artifactId>...</artifactId>
-    <version>...</version>
-    <optional>true</optional>
+  <groupId>...</groupId>
+  <artifactId>...</artifactId>
+  <version>...</version>
+  <optional>true</optional>
 <dependency>
 ```
 
@@ -274,12 +272,15 @@ flowchart LR
 想要排除某个传递性依赖，使用 `<exclusions>` 元素声明排除这个传递性依赖：
 
 ```xml
-<exclusions>
+<dependency>
+  ...
+  <exclusions>
     <exclusion>
-        <gounpId>...</gounpId>
-        <artifactId>...</artifactId>
+      <gounpId>...</gounpId>
+      <artifactId>...</artifactId>
     </exclusion>
-</exclusions>
+  </exclusions>
+</dependency>
 ```
 
 # 仓库
@@ -330,13 +331,13 @@ flowchart TD
            C1["💻"]
            PrivateRepo["🗄️ 私服"]
        end
-
+   
        CentralRepo["🗄️ 中央仓库"]
        OtherRepo["🗄️ 其他仓库"]
-
+   
        C1 -- "上传构件" --> PrivateRepo
        PrivateRepo -- "下载构件" --> C1
-
+   
        CentralRepo -- "缓存构件" --> PrivateRepo
        OtherRepo -- "缓存构件" --> PrivateRepo
    ```
@@ -505,17 +506,17 @@ Maven 的生命周期阶段与插件目标相互绑定，以完成某个具体�
 
 ```xml
 <plugin>
-    <groupId>com.mycompany.example</groupId>
-    <artifactId>display-maven-plugin</artifactId>
-    <version>1.0</version>
-    <executions>
-        <execution>
-            <phase>process-test-resources</phase>
-            <goals>
-                <goal>time</goal>
-            </goals>
-        </execution>
-    </executions>
+  <groupId>com.mycompany.example</groupId>
+  <artifactId>display-maven-plugin</artifactId>
+  <version>1.0</version>
+  <executions>
+    <execution>
+      <phase>process-test-resources</phase>
+      <goals>
+        <goal>time</goal>
+      </goals>
+    </execution>
+  </executions>
 </plugin>
 ```
 
@@ -556,15 +557,15 @@ Maven 的生命周期阶段与插件目标相互绑定，以完成某个具体�
 
 ```xml
 <plugin>
-    <groupId>org.apache.maven.plugins</groupId>
-    <artifactId>maven-compiler-plugin</artifactId>
-    <version>3.13.0</version>
-    <configuration>
-      	<verbose>true</verbose>
-      	<fork>true</fork>
-      	<executable><!-- path-to-javac --></executable>
-      	<compilerVersion><!-- compiler version --></compilerVersion>
-    </configuration>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-compiler-plugin</artifactId>
+  <version>3.13.0</version>
+  <configuration>
+    <verbose>true</verbose>
+    <fork>true</fork>
+    <executable><!-- path-to-javac --></executable>
+    <compilerVersion><!-- compiler version --></compilerVersion>
+  </configuration>
 </plugin>
 ```
 
@@ -586,13 +587,13 @@ javac 可以使用 `--source` 和 `--target`，分别表示**提供与指定发�
 
   ```xml
   <plugin>
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-compiler-plugin</artifactId>
-      <version>3.13.0</version>
-      <configuration>
-          <source>1.8</source>
-          <target>1.8</target>
-      </configuration>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <version>3.13.0</version>
+    <configuration>
+      <source>1.8</source>
+      <target>1.8</target>
+    </configuration>
   </plugin>
   ```
 
@@ -610,14 +611,14 @@ javac 可以使用 `--source` 和 `--target`，分别表示**提供与指定发�
 
 ```xml
 <plugins>
-    <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.13.0</version>
-        <configuration>
-        	<release>8</release>
-        </configuration>
-    </plugin>
+  <plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <version>3.13.0</version>
+    <configuration>
+      <release>8</release>
+    </configuration>
+  </plugin>
 </plugins>
 ```
 
@@ -625,15 +626,15 @@ javac 可以使用 `--source` 和 `--target`，分别表示**提供与指定发�
 
 ```xml
 <plugin>
-    <groupId>org.apache.maven.plugins</groupId>
-    <artifactId>maven-compiler-plugin</artifactId>
-    <version>3.13.0</version>
-    <configuration>
-        <compilerArgs>
-            <arg>-verbose</arg>
-            <arg>-Xlint:all,-options,-path</arg>
-        </compilerArgs>
-    </configuration>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-compiler-plugin</artifactId>
+  <version>3.13.0</version>
+  <configuration>
+    <compilerArgs>
+      <arg>-verbose</arg>
+      <arg>-Xlint:all,-options,-path</arg>
+    </compilerArgs>
+  </configuration>
 </plugin>
 ```
 
@@ -717,15 +718,15 @@ Maven 工具链为项目提供了一种指定用于构建项目的 JDK（或其�
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-    <groupId>com.project</groupId>
-    <artifactId>project-aggregaotr</artifactId>
-    <version>1.0</version>
-    <package>pom</package>
-    <modules>
-        <module>project-email</module>
-        <module>project-persist</module>
-    </modules>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.project</groupId>
+  <artifactId>project-aggregaotr</artifactId>
+  <version>1.0</version>
+  <package>pom</package>
+  <modules>
+    <module>project-email</module>
+    <module>project-persist</module>
+  </modules>
 </project>
 ```
 
@@ -738,10 +739,10 @@ Maven 工具链为项目提供了一种指定用于构建项目的 JDK（或其�
 
 ```xml{5}
 <parent>
-    <artifactId>...</artifactId>
-    <groupId>...</groupId>
-    <version>...</version>
-    <relativePath>../xxxx/pom.xml</relativePath>
+  <artifactId>...</artifactId>
+  <groupId>...</groupId>
+  <version>...</version>
+  <relativePath>../xxxx/pom.xml</relativePath>
 </parent>
 ```
 
@@ -756,12 +757,12 @@ Maven 工具链为项目提供了一种指定用于构建项目的 JDK（或其�
 
    ```xml
    <dependencyManagement>
-       <dependencies>
-           <dependency>
-               ...
-           </dependency>
-           ...
-       </dependencies>
+     <dependencies>
+       <dependency>
+         ...
+       </dependency>
+       ...
+     </dependencies>
    </dependencyManagement>
    ```
 
@@ -771,16 +772,16 @@ Maven 工具链为项目提供了一种指定用于构建项目的 JDK（或其�
 
    ```xml
    <build>
-       <pluginManagement>
-           <plugins>
-               <plugin>
-                   <groupId>...</groupId>
-                   <artifactId>...</artifactId>
-                   <version>...</version>
-               </plugin>
-               ...
-           </plugins>
-       </pluginManagement>
+     <pluginManagement>
+       <plugins>
+         <plugin>
+           <groupId>...</groupId>
+           <artifactId>...</artifactId>
+           <version>...</version>
+         </plugin>
+         ...
+       </plugins>
+     </pluginManagement>
    </build>
    ```
 
@@ -811,16 +812,16 @@ Maven 工具链为项目提供了一种指定用于构建项目的 JDK（或其�
 
   ```xml
   <properties>
-  	<springframework.version>2.5.6</springframework.version>
+    <springframework.version>2.5.6</springframework.version>
   </properties>
 
   <dependencies>
-  	<dependency>
-      	<grounpId>org.springframework</grounpId>
-          <artifactId>spring-core</artifactId>
-          <version>${springframework.version}</version>
-      </dependency>
-      ...
+    <dependency>
+      <grounpId>org.springframework</grounpId>
+      <artifactId>spring-core</artifactId>
+      <version>${springframework.version}</version>
+    </dependency>
+    ...
   </dependencies>
   ```
 
@@ -836,38 +837,38 @@ Maven 工具链为项目提供了一种指定用于构建项目的 JDK（或其�
 database.jdbc.driverClass = ${db.driver}
 database.jdbc.url = ${db.url}
 database.jdbc.username = ${db.username}
-database.jdbc.password = #{db.password}
+database.jdbc.password = ${db.password}
 ```
 
 使用 profile 来定义 Maven 属性，同时为 `src/main/resources` 目录开启资源过滤，Maven 属性默认只有在 POM 中才会被解析，因此需要让 Maven 解析资源文件中的 Maven 属性。
 
 ```xml
 <profiles>
-    <profile>
-        <id>dev</id>
-        <activation>
-            <activeByDefault>true</activeByDefault>
-        </activation>
-        <properties>
-            <db.driver>com.mysql.jdbc.Driver</db.driver>
-            <db.url>jdbc:mysql://localhost:3306/dev</db.url>
-            <db.username>dev</db.username>
-            <db.password>dev-password</db.password>
-        </properties>
-    </profile>
-    <profile>
-    	<id>test</id>
-        ...
-    </profile>
+  <profile>
+    <id>dev</id>
+    <activation>
+      <activeByDefault>true</activeByDefault>
+    </activation>
+    <properties>
+      <db.driver>com.mysql.jdbc.Driver</db.driver>
+      <db.url>jdbc:mysql://localhost:3306/dev</db.url>
+      <db.username>dev</db.username>
+      <db.password>dev-password</db.password>
+    </properties>
+  </profile>
+  <profile>
+    <id>test</id>
+    ...
+  </profile>
 </profiles>
 
 <build>
-    <resources>
-        <resource>
-            <directory>src/main/resources</directory>
-            <filtering>true</filtering>
-        </resource>
-    </resources>
+  <resources>
+    <resource>
+      <directory>src/main/resources</directory>
+      <filtering>true</filtering>
+    </resource>
+  </resources>
 </build>
 ```
 
@@ -877,22 +878,22 @@ database.jdbc.password = #{db.password}
 
 ```xml
 <profiles>
-    <profile>
-        <id>dev</id>
-        <!-- 激活profile -->
-        <activation>
-        	<activeByDefault>true</activeByDefault>
-        </activation>
-        <properties>
-            ...
-        </properties>
-    </profile>
-    <profile>
-        <id>test</id>
-        <properties>
-            ...
-        </properties>
-    </profile>
+  <profile>
+    <id>dev</id>
+    <!-- 激活profile -->
+    <activation>
+      <activeByDefault>true</activeByDefault>
+    </activation>
+    <properties>
+      ...
+    </properties>
+  </profile>
+  <profile>
+    <id>test</id>
+    <properties>
+      ...
+    </properties>
+  </profile>
 </profiles>
 ```
 
@@ -1248,26 +1249,25 @@ public class App {
 
 ```xml
 <archetype-descriptor xmlns="http://maven.apache.org/plugins/maven-archetype-plugin/archetype-descriptor/1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/plugins/maven-archetype-plugin/archetype-descriptor/1.0.0 http://maven.apache.org/xsd/archetype-descriptor-1.0.0.xsd"
-  name="my-archetype-id">
-
+                      xsi:schemaLocation="http://maven.apache.org/plugins/maven-archetype-plugin/archetype-descriptor/1.0.0 http://maven.apache.org/xsd/archetype-descriptor-1.0.0.xsd"
+                      name="my-archetype-id">
   <requiredProperties>
-        <requiredProperty key="package">
-            <defaultValue>com.example</defaultValue>
-        </requiredProperty>
-    </requiredProperties>
+    <requiredProperty key="package">
+      <defaultValue>com.example</defaultValue>
+    </requiredProperty>
+  </requiredProperties>
 
-    <fileSets>
-        <fileSet filtered="true" packaged="true">
-            <directory>src/main/java</directory>
-        </fileSet>
-        <fileSet filtered="true" packaged="true">
-            <directory>src/test/java</directory>
-        </fileSet>
-        <fileSet filtered="true" packaged="false">
-            <directory>src/main/resources</directory>
-        </fileSet>
-    </fileSets>
+  <fileSets>
+    <fileSet filtered="true" packaged="true">
+      <directory>src/main/java</directory>
+    </fileSet>
+    <fileSet filtered="true" packaged="true">
+      <directory>src/test/java</directory>
+    </fileSet>
+    <fileSet filtered="true" packaged="false">
+      <directory>src/main/resources</directory>
+    </fileSet>
+  </fileSets>
 </archetype-descriptor>
 ```
 

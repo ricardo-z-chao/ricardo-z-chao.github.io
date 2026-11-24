@@ -101,10 +101,15 @@ git config core.ignorecase false
 git config --global commit.template <file_path>
 ```
 
-当 `core.autocrlf` 为 `true` 时，会在提交时转换为 LF，检出时根据当前系统决定转换为 CRLF，或者不转换。为 `false` 时，在提交和检出时不做任何转换。
+Git 可以在提交代码时将 CRLF 自动转换为 LF，当`core.autocrlf`为`true`时，在 Windows 下检出代码时将会自动把 LF 转换为 CRLF。如果某个带有 CRLF 的文件被意外引入，那么您可能希望 Git 能够修复它，你可以通过将`core.autocrlf`设置为`input`来告诉 Git 将 CRLF 转换为 LF，而在检出时则不做任何转换。当`core.autocrlf`为`false`时则提交和检出不做任何转换。
+
+| 行为   | `true`                       | `input`           |
+| ------ | ---------------------------- | ----------------- |
+| 提交时 | 将 CRLF 转换为 LF            | 将 CRLF 转换为 LF |
+| 检出时 | 将 LF 转换为 CRLF（Windows） | 不做转换，保持 LF |
 
 ```shell
-git config --global core.autocrlf true
+git config --global core.autocrlf input
 ```
 
 `core.safecrlf` 设置为 `true` 时，如果文件混用 LF 和 CRLF 则拒绝提交。如果不设置，默认提交包含混合换行符的文件时给出警告。
