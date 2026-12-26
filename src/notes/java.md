@@ -414,8 +414,6 @@ System.out.println(Arrays.deepToString(a));
 
 Java 实际上没有多维数组，只有一维数组，多维数组被解释为数组的数组，例如 `int a[3][3]` 如下：
 
-![array](../assets/figures/array.png)
-
 还可以构造一个不规则数组，即数组的每一行有不同的长度：
 
 ```java
@@ -3537,8 +3535,6 @@ System.out.printf("%tc", new Date());
 
 格式说明符的语法图如下：
 
-![](../assets/figures/format.png)
-
 ## 文件输入输出
 
 要对文件进行读取，想要用`File`对象构造一个`Scanner`对象：
@@ -3718,8 +3714,6 @@ LocalDate date = LocalDate.now().with(temporalAdjuster);
 任何计算系统中的一个基本功能是**命名服务**，将名称与对象相关联并根据名称找到对象的方法。例如，当使用电子邮件系统时，必须提供收件人的姓名。要访问计算机中的文件，必须提供其名称。命名服务允许查找给定名称的对象，命名服务的主要功能是将对人们友好的名称映射到对象。例如 DNS，将机器名称映射到 IP 地址；文件系统将文件名映射到文件引用，程序可以使用该文件引用访问文件的内容。
 
 JNDI（*Java Naming and Directory Interface*）是一个 API，为 Java 应用程序提供命名和目录功能，独立于任何特定的目录服务实现。JNDI 体系结构由 API 和 SPI（*service provider interface*）组成。Java 应用程序使用 JNDI API 来访问各种命名和目录服务，SPI 允许透明地插入各种命名和目录服务，从而允许使用 JNDI API 的 Java 应用程序访问它们的服务。
-
-![JNDI-arch](../assets/figures/JNDI-arch.png)
 
 ## JNDI 包
 
