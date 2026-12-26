@@ -9,6 +9,9 @@ import path from "node:path";
 export default defineConfig({
   title: "我的主页",
   srcDir: "src",
+  // 默认跟随系统 prefers-color-scheme，自动为 <html> 添加/移除 .dark，
+  // 同时切换 VitePress 与 shadcn 配色；导航栏仍允许手动覆盖。
+  appearance: true,
   cleanUrls: true,
   lastUpdated: true,
   vite: {
